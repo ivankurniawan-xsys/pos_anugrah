@@ -1,0 +1,185 @@
+/* ==== GLOBAL ==== */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0fdf4; /* hijau mint sangat lembut */
+    color: #333;
+}
+
+.bg-theme {
+    background-color: #f0fdf4 !important;
+}
+
+/* --- Theme hijau modern --- */
+.form-control, .form-select {
+    border-radius: 0.4rem;
+    border: 1px solid #28a745; /* hijau cerah */
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #155724;   /* hijau gelap */
+}
+
+.saldo-info {
+    color: #1e40af;   /* biru agak gelap */
+    font-weight: 600;   /* sedikit ditebalkan */
+  }
+
+/* Heading */
+h1, h2, h3, h4, h5 {
+    color: #1e3c2f; /* hijau gelap elegan */
+    font-weight: 600;
+}
+
+/* Link */
+a {
+    color: #28a745;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+a:hover {
+    color: #20c997;
+    text-decoration: underline;
+}
+
+/* ==== BUTTONS ==== */
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+.btn-success:hover {
+    background-color: #20c997;
+    border-color: #20c997;
+}
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+/* Small buttons */
+.btn-sm {
+    padding: 2px 8px;
+    font-size: 0.85rem;
+}
+
+/* ==== TABLE ==== */
+.table thead {
+    background-color: #e6f4ec;
+    color: #1e3c2f;
+    font-weight: 600;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f9fdfb;
+}
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* --- Fixed column widths Header (Tanggal, Customer, Status) --- */
+.fixed-col-tanggal  { width: 150px; }
+.fixed-col-filter   { width: 210px; }
+.fixed-col-customer { width: 410px; }
+.fixed-col-status   { width: 120px; }
+.fixed-col-jtempo   { width: 150px; }
+
+/* --- Responsif tablet/smartphone --- */
+@media (max-width: 1080px) and and (orientation: portrait) {
+    .fixed-col-tanggal,
+    .fixed-col-filter,
+    .fixed-col-customer,
+    .fixed-col-status,
+    .fixed-col-jtempo {
+        width: 100% !important;
+    }
+}
+
+/* --- Fixed column widths Tambah Item --- */
+.fixed-col-filterItem  { width: 225px; }
+.fixed-col-selectItem  { width: 450px; }
+.fixed-col-hargaItem   { width: 150px; }
+.fixed-col-qtyItem     { width: 100px; }
+.fixed-col-subtotal    { width: 150px; }
+
+/* --- Responsif untuk smartphone/tablet dalam mode portrait --- */
+@media (max-width: 1080px) and (orientation: portrait) {
+    .fixed-col-filterItem,
+    .fixed-col-selectItem,
+    .fixed-col-hargaItem,
+    .fixed-col-qtyItem,
+    .fixed-col-subtotal {
+        width: 100% !important;
+    }
+}
+
+/* ==== FLASH ==== */
+.flash {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.flash.success {
+    background: #e6f9ee;
+    color: #1c7c3f;
+    border: 1px solid #b2e2c2;
+}
+.flash.error {
+    background: #fdecea;
+    color: #a94442;
+    border: 1px solid #f5c2c0;
+}
+
+/* ==== LOGIN BOX ==== */
+.login-box {
+    background: #fff;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    margin: 80px auto;
+}
+.login-box h2 {
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: #1e3c2f;
+}
+.login-box h3 {
+    margin: 0 0 20px;
+    font-weight: 400;
+    font-size: 14px;
+    color: #666;
+}
+.login-box .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+.login-box input {
+    width: 100%;
+}
+.login-box button {
+    width: 100%;
+}
+
+/* ==== SUMMARY BOX ==== */
+.summary {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8fdf9;
+    border: 1px solid #d9f2e5;
+    border-radius: 6px;
+}
+.summary strong {
+    color: #1e3c2f;
+}

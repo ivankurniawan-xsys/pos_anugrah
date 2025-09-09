@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12pt;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            text-align: center;
+            font-size: 12pt;
+        }
+        .judul {
+            font-size: 14pt;
+            font-weight: bold;
+        }
+        .line {
+            border-top: 1px solid black;
+            margin: 4px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 3px;
+            vertical-align: top;
+        }
+        th {
+            border-bottom: 1px solid black;
+            font-weight: bold;
+        }
+        td.right, th.right {
+            text-align: right;
+        }
+        td.left, th.left {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div style="font-weight: bold;"><b>ANUGRAH ELEKTRONIK</b></div>
+        <div class="judul">FAKTUR PENJUALAN</div>
+        <div style="font-size: 10pt;">Dicetak: {{ now }}</div>
+    </div>
+
+    <!-- Info Faktur -->
+    <table style="margin-top: 5px; font-size: 12pt;">
+        <tr>
+            <td>Faktur : {{ header.faktur }}</td>
+            <td>Salesman : {{ header.salesman }}</td>
+        </tr>
+        <tr>
+            <td>Penjualan ke : {{ customer.nama }}</td>
+            <td>Tanggal : {{ header.tglfaktur.strftime("%d-%m-%Y") }}</td>
+        </tr>
+        <tr>
+            <tr>
+                <td>Operator : {{ header.adder }}</td>
+                <td>
+                    Jatuh Tempo : {{ header.jatuhtempo.strftime("%d-%m-%Y") }}
+                    {% if header.status == 1 %} &nbsp;/TUNAI
+                    {% elif header.status == 2 %} &nbsp;/KREDIT
+                    {% endif %}
+                </td>
+            </tr>            
+        </tr>
+    </table>
+
+    <div class="line"></div>
+
+    <!-- Tabel Detail -->
+    <table>
+        <thead>
+            <tr>
+                <th class="left" style="width: 5%;">No</th>
+                <th class="left" style="width: 15%;">Kode</th>
+                <th class="left">Uraian</th>
+                <th class="right" style="width: 10%;">Qty</th>
+                <th class="right" style="width: 15%;">Harga</th>
+                <th class="right" style="width: 15%;">Jumlah</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for d in details %}
+            <tr>
+                <td class="left">{{ loop.index }}</td>
+                <td class="left">{{ d.kode }}</td>
+                <td class="left">{{ d.keterangan or d.stock.nama }}</td>
+                <td class="right">{{ d.qty|indo }}</td>
+                <td class="right">{{ d.harga|indo }}</td>
+                <td class="right">{{ d.jumlah|indo }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><td colspan="6"><div class="line"></div></td></tr>
+        </tfoot>
+    </table>
+
+    <!-- Ringkasan + Keterangan Faktur -->
+    <table style="width: 100%; font-size: 12pt; margin-top:0;">
+        <tr>
+            <td style="width: 70%; vertical-align: top;">
+                {{ header.keterangan }}
+            </td>
+            <td style="width: 30%; vertical-align: top;">
+                <table style="width: 100%;">
+                    <tr><td>Sub Total</td><td class="right">{{ header.subtotal|indo }}</td></tr>
+                    <tr><td>Discount</td><td class="right">{{ header.discount|indo }}</td></tr>
+                    <tr><td><b>Total</b></td><td class="right"><b>{{ header.total|indo }}</b></td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer tanda tangan pakai tabel -->
+    <table style="width:100%; text-align:center; margin-top:50px; font-size:12pt;">
+        <tr>
+            <td>Administrasi</td>
+            <td>Checker</td>
+            <td>Customer</td>
+        </tr>
+        <tr style="height:80px;">
+            <td style="vertical-align: bottom;">( ________ )</td>
+            <td style="vertical-align: bottom;">( ________ )</td>
+            <td style="vertical-align: bottom;">( ________ )</td>
+        </tr>
+    </table>    
+</body>
+</html>
